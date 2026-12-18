@@ -63,7 +63,7 @@ jobs:
           KEYSTORE_PATH: ${{ runner.temp }}/upload-key.jks
           STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: ./gradlew testDebugUnitTest assembleRelease bundleRelease --no-daemon
+        run: ./gradlew testDebugUnitTest assembleRelease bundleRelease --no-daemon --stacktrace
 
       - name: Stage release packages
         run: |
