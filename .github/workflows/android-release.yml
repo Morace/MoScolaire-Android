@@ -42,6 +42,15 @@ jobs:
           fi
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload-key.jks"
           test -s "$RUNNER_TEMP/upload-key.jks"
+          keytool -list -keystore "$RUNNER_TEMP/upload-key.jks" -storetype JKS \
+            -storepass:env ANDROID_KEYSTORE_PASSWORD -alias upload >/dev/null
+          keytool -importkeystore -noprompt \
+            -srckeystore "$RUNNER_TEMP/upload-key.jks" -srcstoretype JKS \
+            -srcstorepass:env ANDROID_KEYSTORE_PASSWORD -srcalias upload \
+            -srckeypass:env ANDROID_KEY_PASSWORD \
+            -destkeystore "$RUNNER_TEMP/signing-validation.p12" -deststoretype PKCS12 \
+            -deststorepass:env ANDROID_KEYSTORE_PASSWORD \
+            -destkeypass:env ANDROID_KEY_PASSWORD >/dev/null
 
       - name: Run tests and build signed release
         env:
