@@ -1,0 +1,6 @@
+{
+  "name": "MoScolaire",
+  "description": "Gestion hors ligne des notes, moyennes exactes, classements et bulletins scolaires PDF/Excel (Bénin).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
